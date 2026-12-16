@@ -1,0 +1,64 @@
+
+name: Deploy Rail Corridor Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare website
+        env:
+          MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
+        run: |
+          test -n "$MAPTILER_API_KEY"
+          mkdir -p dist
+          cp -R index.html guide.html styles.css script.js assets dist/
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          path = Path("dist/guide.html")
+          content = path.read_text(encoding="utf-8")
+          placeholder = "PASTE_YOUR_MAPTILER_API_KEY_HERE"
+
+          if placeholder not in content:
+              raise SystemExit("MapTiler placeholder not found")
+
+          content = content.replace(
+              placeholder,
+              os.environ["MAPTILER_API_KEY"]
+          )
+          path.write_text(content, encoding="utf-8")
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
