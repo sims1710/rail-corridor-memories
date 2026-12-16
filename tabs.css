@@ -1,9 +1,80 @@
 
 /* Single-page tabs and map layout */
 [hidden]{display:none!important}
-body,.page,.page button,.page input{font-family:Lato,Arial,sans-serif}
-header h1{font-family:Lato,Arial,sans-serif;letter-spacing:-1.2px}
-header p{font-family:Lato,Arial,sans-serif;font-style:normal}
+
+/* =========================================
+   Global Typography — Lato
+   Applies to Collage and Walking Guide
+   ========================================= */
+
+:root {
+  --font-primary: 'Lato', Arial, sans-serif;
+}
+
+body,
+.page,
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.page span,
+.page label,
+.page button,
+.page input,
+.page textarea,
+.page select,
+.page a,
+.page .eyebrow,
+.page .muted,
+.page .steps,
+.page .preview-note,
+.page .editor,
+.page .tabbtn,
+.page .stopbutton,
+.page .story-kicker,
+.page .trivia-box,
+.page footer {
+  font-family: var(--font-primary);
+}
+
+/* Main heading */
+.page header h1 {
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+/* Section headings */
+.page h2 {
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Body text */
+.page p,
+.page label,
+.page input {
+  line-height: 1.5;
+}
+
+/* Buttons */
+.page button,
+.page .tabbtn {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Header subtitle */
+.page header p {
+  font-style: normal;
+}
+
+/* Form inputs */
+.page input,
+.page textarea,
+.page select {
+  font-size: 15px;
+}
 .tabnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:780px;margin:0 auto 28px}
 .tabbtn{min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid #cbdac9;border-radius:12px;background:#f4f6ef;color:#365741;text-decoration:none;font:700 14px Lato,Arial,sans-serif;cursor:pointer;text-align:center}
 .tabbtn.active{background:#315542;color:white;border-color:#315542}
