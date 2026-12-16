@@ -1,1 +1,240 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f6f0"><title>Rail Corridor Memories</title><link rel="stylesheet" href="styles.css"></head><body><main class="page"><header><span class="eyebrow">A little journey, a lovely keepsake 🌿</span><h1>Rail Corridor Memories</h1><p>Three moments. One memorable walk.</p></header><section class="steps" aria-label="How it works"><div><b>1</b> Capture three moments</div><div><b>2</b> Add your photos</div><div><b>3</b> Save your collage</div></section><section class="workspace"><div class="preview"><canvas id="collage" width="1080" height="1350" aria-label="Collage preview"></canvas><div class="preview-note">Your photos stay on your device. Choose photos below to add or replace them.</div></div><div class="editor"><h2>Make it yours</h2><p class="muted">Choose photos from your gallery and adjust them if needed. Captions can be changed or left as just 01, 02, 03.</p><div id="slots"></div><label class="name-label" for="name">Your name <span>(optional · max 22 characters)</span></label><input id="name" maxlength="22" placeholder="e.g. Alex" autocomplete="off"><label class="badge-option"><input id="badge-toggle" type="checkbox" checked> Include Rail Corridor Explorer badge</label><div class="actions"><button id="download" class="primary">↓ Download my collage</button><button id="reset" class="secondary">Reset photos</button></div><p class="privacy">🔒 No sign-in, photo uploads or tracking. Everything happens in your browser.</p></div></section><section class="guide-teaser"><div><h2>Explore the walking guide</h2><p>Route highlights, three quick trivia questions and walking tips.</p></div><a class="guide-link" href="guide.html">Open interactive guide →</a></section><footer>King Albert Park → Hillview · 24 December 2026</footer></main><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+
+  <title>Rail Corridor Memories</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Compact homepage navigation */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 600px;
+      margin: 12px auto 26px;
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s ease;
+    }
+
+    .quick-link.guide {
+      background: #315542;
+      color: #ffffff;
+      border: 1px solid #315542;
+    }
+
+    .quick-link.guide:hover {
+      background: #244331;
+    }
+
+    .quick-link.etiquette {
+      background: #f8f6f0;
+      color: #315542;
+      border: 1px solid #a8bfa3;
+    }
+
+    .quick-link.etiquette:hover {
+      background: #edf2e9;
+    }
+
+    .quick-link:focus-visible {
+      outline: 3px solid #8ba98b;
+      outline-offset: 3px;
+    }
+
+    .quick-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 480px) {
+      .quick-links {
+        gap: 8px;
+      }
+
+      .quick-link {
+        font-size: 12px;
+        padding: 10px 6px;
+        gap: 6px;
+      }
+
+      .quick-link svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- Header -->
+    <header>
+      <span class="eyebrow">
+        A little journey, a lovely keepsake 🌿
+      </span>
+
+      <h1>Rail Corridor Memories</h1>
+
+      <p>Three moments. One memorable walk.</p>
+    </header>
+
+    <!-- Compact navigation buttons -->
+    <nav class="quick-links" aria-label="Walking resources">
+
+      <a
+        class="quick-link guide"
+        href="guide.html"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/>
+          <path d="M9 3v15M15 6v15"/>
+        </svg>
+
+        <span>Walking Guide</span>
+      </a>
+
+      <a
+        class="quick-link etiquette"
+        href="https://www.nparks.gov.sg/visit/when-visiting-parks/etiquette/nature-parks-reserve-dos-donts"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 4c-9 0-16 4-16 12a4 4 0 0 0 4 4c8 0 12-7 12-16Z"/>
+          <path d="M4 20c3-6 7-9 13-12"/>
+        </svg>
+
+        <span>Park Etiquette</span>
+      </a>
+
+    </nav>
+
+    <!-- Instructions -->
+    <section class="steps" aria-label="How it works">
+      <div>
+        <b>1</b>
+        Capture three moments
+      </div>
+
+      <div>
+        <b>2</b>
+        Add your photos
+      </div>
+
+      <div>
+        <b>3</b>
+        Save your collage
+      </div>
+    </section>
+
+    <!-- Collage workspace -->
+    <section class="workspace">
+
+      <!-- Collage preview -->
+      <div class="preview">
+        <canvas
+          id="collage"
+          width="1080"
+          height="1350"
+          aria-label="Collage preview"
+        ></canvas>
+
+        <div class="preview-note">
+          Your photos stay on your device.
+          Choose photos below to add or replace them.
+        </div>
+      </div>
+
+      <!-- Photo editor -->
+      <div class="editor">
+
+        <h2>Make it yours</h2>
+
+        <p class="muted">
+          Choose photos from your gallery and adjust them
+          if needed. Captions can be changed or left as
+          just 01, 02, 03.
+        </p>
+
+        <div id="slots"></div>
+
+        <!-- Optional name -->
+        <label class="name-label" for="name">
+          Your name
+          <span>(optional · max 22 characters)</span>
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          maxlength="22"
+          placeholder="e.g. Alex"
+          autocomplete="off"
+        >
+
+        <!-- Explorer badge -->
+        <label class="badge-option">
+          <input
+            id="badge-toggle"
+            type="checkbox"
+            checked
+          >
+          Include Rail Corridor Explorer badge
+        </label>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button id="download" class="primary">
+            ↓ Download my collage
+          </button>
+
+          <button id="reset" class="secondary">
+            Reset photos
+          </button>
+        </div>
+
+        <p class="privacy">
+          🔒 No sign-in, photo uploads or tracking.
+          Everything happens in your browser.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      King Albert Park → Hillview · 24 December 2026
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
