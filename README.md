@@ -26,3 +26,19 @@ Some phone browsers may save the image to Downloads rather than the photo galler
 
 ## Updated Canva design
 The 16 December updated Canva `Collage Empty.png` is used as the background. Route text is part of the artwork; optional name is written on the footer underline. The Explorer badge is positioned below the name, away from the train and tracks.
+
+## Interactive landmark map
+The `guide.html` page now displays an OpenStreetMap/Leaflet map with four approximate landmark markers and stop-specific trivia. It no longer contains walking reminders. The map uses external tile and script requests (OpenStreetMap and unpkg), unlike the local-only collage; visitors need internet access and those providers receive normal web requests. Map markers are approximate and should be confirmed against the actual route before sharing.
+
+
+## MapTiler setup (required before map works)
+
+1. Sign up at https://cloud.maptiler.com/ and create a **browser API key** under API keys. Do not use a MapTiler service token.
+2. Open `guide.html` in a text editor. Replace `PASTE_YOUR_MAPTILER_API_KEY_HERE` with your browser API key (keep the surrounding single quotes).
+3. In MapTiler's key settings, set **Allowed HTTP origins** to `sims1710.github.io` (the host, not the repository path), then save.
+4. Upload the modified `guide.html` along with the other site files to your existing GitHub repository and commit to `main`.
+5. Wait for GitHub Pages to redeploy, then open `guide.html` on your published site and check that the tiles, markers and trivia load.
+
+A browser key is visible to site visitors by design. Restrict it to your website origin and monitor usage. Do not paste private account passwords or MapTiler service tokens into the HTML. If testing locally, add localhost as a temporary allowed origin using a separate development key; remove it before production.
+
+The map markers are approximate and not a verified walking route.
