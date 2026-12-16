@@ -23,3 +23,6 @@ Run `python3 -m http.server 8000` in this directory and open `http://localhost:8
 
 ## Limitations
 Some phone browsers may save the image to Downloads rather than the photo gallery. Use the phone's Files/Downloads app to locate it. Image adjustments use zoom and directional buttons for predictable mobile controls.
+
+## Updated Canva design
+The 16 December updated Canva `Collage Empty.png` is used as the background. Route text is part of the artwork; optional name is written on the footer underline. The Explorer badge is positioned below the name, away from the train and tracks.
