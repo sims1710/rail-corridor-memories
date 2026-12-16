@@ -18,26 +18,32 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare static site
+      - name: Prepare static site and vendor Leaflet locally
         env:
           MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
         run: |
           test -n "$MAPTILER_API_KEY" || { echo 'MAPTILER_API_KEY secret missing'; exit 1; }
-          mkdir -p dist
+          mkdir -p dist/vendor/leaflet
           cp index.html guide.html styles.css script.js dist/
           cp -R assets dist/
+          npm pack leaflet@1.9.4 --pack-destination /tmp --silent
+          tar -xzf /tmp/leaflet-1.9.4.tgz -C /tmp
+          cp /tmp/package/dist/leaflet.js /tmp/package/dist/leaflet.css dist/vendor/leaflet/
+          cp -R /tmp/package/dist/images dist/vendor/leaflet/
           python3 - <<'PYIN'
           from pathlib import Path
           import os
           p=Path('dist/guide.html')
-          html=p.read_text()
-          marker='PASTE_YOUR_MAPTILER_API_KEY_HERE'
-          if html.count(marker) < 1:
-              raise SystemExit('MapTiler placeholder missing')
-          # A browser key is intentionally public in the deployed HTML.
-          html=html.replace("const MAPTILER_API_KEY='"+marker+"';", "const MAPTILER_API_KEY='"+os.environ['MAPTILER_API_KEY']+"';", 1)
-          p.write_text(html)
+          html=p.read_text(encoding='utf-8')
+          marker="const MAPTILER_API_KEY='PASTE_YOUR_MAPTILER_API_KEY_HERE';"
+          if html.count(marker)!=1:
+              raise SystemExit('Expected exactly one MapTiler placeholder assignment')
+          import json
+          html=html.replace(marker,'const MAPTILER_API_KEY='+json.dumps(os.environ['MAPTILER_API_KEY'])+';',1)
+          p.write_text(html,encoding='utf-8')
           PYIN
+          test -s dist/vendor/leaflet/leaflet.js
+          test -s dist/vendor/leaflet/leaflet.css
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
