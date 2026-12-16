@@ -1,257 +1,68 @@
 
-/* Single-page tabs */
-[hidden] {
-  display: none !important;
+/* Single-page tabs and map layout */
+[hidden]{display:none!important}
+body,.page,.page button,.page input{font-family:Lato,Arial,sans-serif}
+header h1{font-family:Lato,Arial,sans-serif;letter-spacing:-1.2px}
+header p{font-family:Lato,Arial,sans-serif;font-style:normal}
+.tabnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:780px;margin:0 auto 28px}
+.tabbtn{min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid #cbdac9;border-radius:12px;background:#f4f6ef;color:#365741;text-decoration:none;font:700 14px Lato,Arial,sans-serif;cursor:pointer;text-align:center}
+.tabbtn.active{background:#315542;color:white;border-color:#315542}
+.tabbtn.external{background:#fffefa}
+.tabbtn:focus-visible,.stopbutton:focus-visible,.fullroute:focus-visible{outline:3px solid #93b18b;outline-offset:2px}
+.walkguide{max-width:900px;margin:auto}
+.guide-heading h2{font-size:26px;color:#2d4e3b;margin:0 0 4px}
+.guide-heading .muted{margin:0 0 12px}
+.panel{background:#fffefa;border:1px solid #dce4d6;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 20px #314b3a0a}
+.mapwrap{position:relative}
+.map{height:430px;border-radius:14px;overflow:hidden;background:#e7ecdf}
+.map .leaflet-tile{max-width:none!important}
+.fullroute{position:absolute;right:14px;top:14px;z-index:500;border:1px solid #d6e2d0;background:#fffefa;border-radius:999px;padding:11px 16px;font:800 13px Lato,Arial,sans-serif;color:#315542;box-shadow:0 3px 12px #0002;cursor:pointer}
+.stoplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.stopbutton{border:1px solid #d8e2d2;background:#f3f6ee;border-radius:12px;padding:13px;color:#2c4a37;cursor:pointer;text-align:left;font:700 14px Lato,Arial,sans-serif}
+.stopbutton[aria-pressed=true]{background:#dce9d7;border-color:#719a77;box-shadow:inset 3px 0 #416b4b}
+.stopdetail h2{font:800 23px Lato,Arial,sans-serif;margin:5px 0 8px;color:#2e503e}
+.stopdetail>p{font-size:15px;line-height:1.55;margin:0 0 14px;color:#566d59}
+.story-kicker{font:900 11px Lato,Arial,sans-serif;letter-spacing:1.5px;color:#6c8b6e}
+.trivia-box{border-left:4px solid #9dbb98;background:#f0f5ed;border-radius:4px 12px 12px 4px;padding:15px 17px}
+.trivia-label{font-size:11px;letter-spacing:1.2px;font-weight:900;color:#69876b}
+.trivia-question{font-size:16px;font-weight:800;color:#2d503c;margin:7px 0}
+.trivia-answer{font-size:15px;line-height:1.55;color:#46624e;margin:0}
+.badgepoint{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#315943;border:3px solid #fff;color:#fff;font-weight:800;box-shadow:0 2px 7px #0003}
+.mapcredit,.mapnote{font-size:12px;color:#657568}
+.fallback{display:none}
+.mapfail .fallback{display:block}
+.mapfail .map{display:none}
+@media(max-width:650px){
+  .tabnav{gap:6px}
+  .tabbtn{font-size:11px;padding:12px 5px;gap:4px}
+  .map{height:360px}
+  .fullroute{right:9px;top:9px;padding:9px 12px}
+  .stoplist{grid-template-columns:1fr}
+  .panel{padding:12px}
+  .guide-heading h2{font-size:22px}
 }
 
-body, .page, .page button, .page input {
-  font-family: Lato, Arial, sans-serif;
-}
-
-header h1 {
-  font-family: Lato, Arial, sans-serif;
-  letter-spacing: -1.2px;
-}
-
-header p {
-  font-family: Lato, Arial, sans-serif;
-  font-style: normal;
-}
-
-.tabnav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 780px;
-  margin: 0 auto 28px;
-}
-
-.tabbtn {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 12px 8px;
-  border: 1px solid #cbdac9;
-  border-radius: 12px;
-  background: #f4f6ef;
-  color: #365741;
-  text-decoration: none;
-  font: 700 14px Lato, Arial, sans-serif;
-  cursor: pointer;
-  text-align: center;
-}
-
-.tabbtn.active {
-  background: #315542;
-  color: white;
-  border-color: #315542;
-}
-
-.tabbtn.external {
-  background: #fffefa;
-}
-
-.tabbtn:focus-visible,
-.stopbutton:focus-visible,
-.fullroute:focus-visible {
-  outline: 3px solid #93b18b;
-  outline-offset: 2px;
-}
-
-/* Walking guide */
-.walkguide {
-  max-width: 900px;
-  margin: auto;
-}
-
-.guide-heading h2 {
-  font-size: 26px;
-  color: #2d4e3b;
-  margin: 0 0 4px;
-}
-
-.guide-heading .muted {
-  margin: 0 0 12px;
-}
-
-.panel {
-  background: #fffefa;
-  border: 1px solid #dce4d6;
-  border-radius: 18px;
-  padding: 16px;
-  margin: 12px 0;
-  box-shadow: 0 4px 20px #314b3a0a;
-}
-
-/* Map */
-.mapwrap {
-  position: relative;
-}
-
-.map {
-  height: 430px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #e7ecdf;
-}
-
-.map .leaflet-tile {
-  max-width: none !important;
-}
-
-.fullroute {
-  position: absolute;
-  right: 14px;
-  top: 14px;
-  z-index: 500;
-  border: 1px solid #d6e2d0;
-  background: #fffefa;
-  border-radius: 999px;
-  padding: 11px 16px;
-  font: 800 13px Lato, Arial, sans-serif;
-  color: #315542;
-  box-shadow: 0 3px 12px #0002;
-  cursor: pointer;
-}
-
-/* Landmark selector */
-.stoplist {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-  margin-top: 15px;
-}
-
-.stopbutton {
-  border: 1px solid #d8e2d2;
-  background: #f3f6ee;
-  border-radius: 12px;
-  padding: 13px;
-  color: #2c4a37;
-  cursor: pointer;
-  text-align: left;
-  font: 700 14px Lato, Arial, sans-serif;
-}
-
-.stopbutton[aria-pressed="true"] {
-  background: #dce9d7;
-  border-color: #719a77;
-  box-shadow: inset 3px 0 #416b4b;
-}
-
-/* Landmark story and trivia */
-.stopdetail h2 {
-  font: 800 23px Lato, Arial, sans-serif;
-  margin: 5px 0 8px;
-  color: #2e503e;
-}
-
-.stopdetail > p {
-  font-size: 15px;
-  line-height: 1.55;
-  margin: 0 0 14px;
-  color: #566d59;
-}
-
-.story-kicker {
-  font: 900 11px Lato, Arial, sans-serif;
-  letter-spacing: 1.5px;
-  color: #6c8b6e;
-}
-
-.trivia-box {
-  border-left: 4px solid #9dbb98;
-  background: #f0f5ed;
-  border-radius: 4px 12px 12px 4px;
-  padding: 15px 17px;
-}
-
-.trivia-label {
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  font-weight: 900;
-  color: #69876b;
-}
-
-.trivia-question {
-  font-size: 16px;
-  font-weight: 800;
-  color: #2d503c;
-  margin: 7px 0;
-}
-
-.trivia-answer {
-  font-size: 15px;
-  line-height: 1.55;
-  color: #46624e;
-  margin: 0;
-}
-
-/* Numbered markers */
-.badgepoint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #315943;
-  border: 3px solid white;
-  color: white;
-  font-weight: 800;
-  box-shadow: 0 2px 7px #0003;
-}
-
-.mapcredit, .mapnote {
-  font-size: 12px;
-  color: #657568;
-}
-
-.fallback {
-  display: none;
-}
-
-.mapfail .fallback {
-  display: block;
-}
-
-.mapfail .map {
-  display: none;
-}
-
-/* Mobile */
-@media (max-width: 650px) {
-  .tabnav {
-    gap: 6px;
-  }
-
-  .tabbtn {
-    font-size: 11px;
-    padding: 12px 5px;
-    gap: 4px;
-  }
-
-  .map {
-    height: 360px;
-  }
-
-  .fullroute {
-    right: 9px;
-    top: 9px;
-    padding: 9px 12px;
-  }
-
-  .stoplist {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    padding: 12px;
-  }
-
-  .guide-heading h2 {
-    font-size: 22px;
-  }
+/* Compact pin previews and richer Stop Story */
+.leaflet-popup-content-wrapper{border-radius:12px!important;box-shadow:0 5px 18px #1e3c2c33!important}
+.leaflet-popup-content{margin:10px 12px!important;width:170px!important;max-width:170px!important;font-family:Lato,Arial,sans-serif}
+.stop-popup strong{display:block;color:#315542;font-size:12px;line-height:1.35}
+.stop-popup p{font-size:12px;color:#647765;line-height:1.35;margin:5px 0 0}
+.story-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.story-counter{font:800 11px Lato,Arial,sans-serif;letter-spacing:.7px;color:#70876d}
+.story-layout{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:start}
+.story-layout:has(.story-photo[hidden]){grid-template-columns:1fr}
+.story-photo{margin:0;min-width:0}
+.story-photo img{display:block;width:100%;height:180px;object-fit:cover;border-radius:11px;background:#e6ede0}
+.story-photo figcaption{font:11px/1.4 Lato,Arial,sans-serif;margin-top:7px}
+.story-photo a{color:#627966}
+.story-copy{min-width:0}
+.stopdetail .story-copy h2{font:800 21px Lato,Arial,sans-serif;margin:0 0 8px;color:#2e503e}
+.stopdetail .story-copy>p{font:14px/1.5 Lato,Arial,sans-serif;margin:0 0 12px;color:#566d59}
+.stopdetail .trivia-box{padding:12px 14px}
+.stopdetail .trivia-question{font-size:14px;margin:6px 0}
+.stopdetail .trivia-answer{font-size:13px;margin:0}
+@media(max-width:520px){
+  .story-layout{grid-template-columns:1fr;gap:12px}
+  .story-photo img{height:175px}
+  .story-top{margin-bottom:9px}
 }
