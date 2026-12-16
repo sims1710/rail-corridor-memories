@@ -118,8 +118,8 @@ Before sharing, verify:
 - Map tiles and external photographs require internet access.
 - MapTiler and other external providers may receive normal request metadata.
 - GitHub Pages deployment does not guarantee application security.
-- Use only photographs and design assets with appropriate permissions.
-
+- Use only photographs and design assets with appropriate permissio
+- The source code is licensed under MIT. Third-party images, fonts, illustrations and design assets remain subject to their respective licenses and are not covered by th MIT License.
 ---
 
 Made for a little journey through nature. 🌿🚂
