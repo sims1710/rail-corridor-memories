@@ -5,6 +5,8 @@ A mobile-friendly digital scrapbook and interactive walking guide for Singapore'
 
 Explore landmarks, discover railway trivia, and create a personalised photo collage to remember your walk.
 
+Click [here](https://sims1710.github.io/rail-corridor-memories/) to view the website!
+
 ## ✨ Features
 
 ### 📸 Photo Collage
