@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rail Corridor Explorer Map</title><link rel="stylesheet" href="styles.css"><style>
-body{background:#f8f7f0;color:#304b3a}.walkguide{max-width:820px;margin:auto;padding:24px 16px 50px}.walkguide h1{font:700 clamp(30px,7vw,48px) Georgia,serif;color:#2d4e3b;margin:16px 0 6px}.walkguide p{line-height:1.55}.muted{color:#637466}.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px}.topnav a,.walkguide a{color:#315d43}.panel{background:#fffefa;border:1px solid #dce4d6;border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 4px 20px #314b3a0a}.map{height:420px;border-radius:14px;overflow:hidden;background:#e7ecdf}.stoplist{display:grid;gap:10px;margin-top:16px}.stopbutton{width:100%;text-align:left;border:1px solid #d8e2d2;background:#f3f6ee;border-radius:12px;padding:13px 15px;color:#2c4a37;cursor:pointer;font:inherit;font-weight:650}.stopbutton[aria-pressed=true]{background:#dce9d7;border-color:#91ad91}.stopdetail h2{font:700 23px Georgia,serif;margin:0 0 8px}.stopdetail details{border-top:1px solid #dce4d6;margin-top:12px;padding-top:12px}.stopdetail summary{cursor:pointer;font-weight:700}.stopdetail .answer{padding:8px 0}.mapnote{font-size:13px;color:#68796b}.badgepoint{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#315943;border:3px solid #fff;color:white;font-weight:700;box-shadow:0 2px 7px #0003}.action{display:inline-block;padding:12px 17px;border-radius:12px;background:#315943;color:white!important;text-decoration:none;font-weight:700}.fallback{display:none}.mapfail .fallback{display:block}.mapfail .map{display:none}.map{position:relative}.map img{width:100%;height:100%;object-fit:cover;display:block}#mapMarkers{position:absolute;inset:0;pointer-events:none} .mapmarker{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:#315943;color:white;font-weight:700;box-shadow:0 2px 8px #0006;cursor:pointer}.mapcontrols{display:flex;gap:8px;margin-top:10px;align-items:center}.mapcontrols button{padding:8px 14px;border:1px solid #c9d9c6;background:#fff;border-radius:8px;cursor:pointer}.mapcredit{font-size:11px;color:#657568;margin-top:8px}@media(max-width:520px){.map{height:350px}.panel{padding:14px}}
-</style></head><body><main class="walkguide"><div class="topnav"><a href="index.html">← Photo collage</a><span class="muted">24 DEC 2026</span></div><p class="muted">🌿 A little journey to remember</p><h1>Rail Corridor Explorer</h1><p class="muted">King Albert Park → Hillview. Tap a map marker or stop below to explore its history and reveal a trivia answer.</p><section class="panel" id="mapPanel"><div id="map" class="map" role="region" aria-label="Map of the Rail Corridor landmarks"><img id="mapImage" alt="Map showing the Rail Corridor area and four numbered stops"/><div id="mapMarkers"></div></div><div class="mapcontrols"><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="resetMap" type="button">Show all stops</button></div><p class="mapcredit">Map data © OpenStreetMap contributors · Map imagery © MapTiler</p><p class="fallback">The map couldn't load (check the MapTiler API key and allowed website domain). You can still explore the stops and trivia below, or open the <a href="https://www.openstreetmap.org/#map=14/1.346/103.775" target="_blank" rel="noopener noreferrer">area in OpenStreetMap</a>.</p><p class="mapnote">Markers are approximate landmark locations, not a surveyed walking route or live navigation. Check official Rail Corridor access information before the walk. The map needs an internet connection.</p><div class="stoplist" id="stoplist"></div></section><section class="panel stopdetail" id="detail" aria-live="polite"><h2 id="stopTitle">Select a stop</h2><p id="stopDescription">Choose a landmark on the map or from the list.</p><details id="trivia"><summary id="question">Trivia question</summary><p id="answer" class="answer"></p></details><p><a id="openMap" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org">View location on map ↗</a></p></section><section class="panel"><h2>📸 Make your own collage</h2><p>Capture a railway landmark, nature and your favourite moment. Add three photos to your personal scrapbook and save a PNG.</p><a class="action" href="index.html">Open photo collage →</a></section><p class="mapnote">For current access points and trail advisories, consult the <a href="https://railcorridor.nparks.gov.sg/" target="_blank" rel="noopener noreferrer">official NParks Rail Corridor website</a>. This page does not confirm event permits or weather conditions.</p></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rail Corridor Explorer Map</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><style>
+body{background:#f8f7f0;color:#304b3a}.walkguide{max-width:820px;margin:auto;padding:24px 16px 50px}.walkguide h1{font:700 clamp(30px,7vw,48px) Georgia,serif;color:#2d4e3b;margin:16px 0 6px}.walkguide p{line-height:1.55}.muted{color:#637466}.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px}.topnav a,.walkguide a{color:#315d43}.panel{background:#fffefa;border:1px solid #dce4d6;border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 4px 20px #314b3a0a}.map{height:420px;border-radius:14px;overflow:hidden;background:#e7ecdf}.stoplist{display:grid;gap:10px;margin-top:16px}.stopbutton{width:100%;text-align:left;border:1px solid #d8e2d2;background:#f3f6ee;border-radius:12px;padding:13px 15px;color:#2c4a37;cursor:pointer;font:inherit;font-weight:650}.stopbutton[aria-pressed=true]{background:#dce9d7;border-color:#91ad91}.stopdetail h2{font:700 23px Georgia,serif;margin:0 0 8px}.stopdetail details{border-top:1px solid #dce4d6;margin-top:12px;padding-top:12px}.stopdetail summary{cursor:pointer;font-weight:700}.stopdetail .answer{padding:8px 0}.mapnote{font-size:13px;color:#68796b}.badgepoint{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#315943;border:3px solid #fff;color:white;font-weight:700;box-shadow:0 2px 7px #0003}.action{display:inline-block;padding:12px 17px;border-radius:12px;background:#315943;color:white!important;text-decoration:none;font-weight:700}.fallback{display:none}.mapfail .fallback{display:block}.mapfail .map{display:none}.map{position:relative}.map .leaflet-tile{max-width:none!important}.map .leaflet-container{font:inherit}.badgepoint{font-size:14px}.mapcontrols{display:flex;gap:8px;margin-top:10px;align-items:center}.mapcontrols button{padding:8px 14px;border:1px solid #c9d9c6;background:#fff;border-radius:8px;cursor:pointer}.mapcredit{font-size:11px;color:#657568;margin-top:8px}@media(max-width:520px){.map{height:350px}.panel{padding:14px}}
+</style></head><body><main class="walkguide"><div class="topnav"><a href="index.html">← Photo collage</a><span class="muted">24 DEC 2026</span></div><p class="muted">🌿 A little journey to remember</p><h1>Rail Corridor Explorer</h1><p class="muted">King Albert Park → Hillview. Tap a map marker or stop below to explore its history and reveal a trivia answer.</p><section class="panel" id="mapPanel"><div id="map" class="map" role="region" aria-label="Map of the Rail Corridor landmarks"></div><div class="mapcontrols"><button id="resetMap" type="button">Show all stops</button></div><p class="mapcredit">Map data © OpenStreetMap contributors · Map imagery © MapTiler</p><p class="fallback">The map couldn't load (check the MapTiler API key and allowed website domain). You can still explore the stops and trivia below, or open the <a href="https://www.openstreetmap.org/#map=14/1.346/103.775" target="_blank" rel="noopener noreferrer">area in OpenStreetMap</a>.</p><p class="mapnote">Markers are approximate landmark locations, not a surveyed walking route or live navigation. Check official Rail Corridor access information before the walk. The map needs an internet connection.</p><div class="stoplist" id="stoplist"></div></section><section class="panel stopdetail" id="detail" aria-live="polite"><h2 id="stopTitle">Select a stop</h2><p id="stopDescription">Choose a landmark on the map or from the list.</p><details id="trivia"><summary id="question">Trivia question</summary><p id="answer" class="answer"></p></details><p><a id="openMap" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org">View location on map ↗</a></p></section><section class="panel"><h2>📸 Make your own collage</h2><p>Capture a railway landmark, nature and your favourite moment. Add three photos to your personal scrapbook and save a PNG.</p><a class="action" href="index.html">Open photo collage →</a></section><p class="mapnote">For current access points and trail advisories, consult the <a href="https://railcorridor.nparks.gov.sg/" target="_blank" rel="noopener noreferrer">official NParks Rail Corridor website</a>. This page does not confirm event permits or weather conditions.</p></main>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const stops=[
  {name:'King Albert Park MRT',lat:1.3354,lng:103.7832,description:'Our starting area. Meet at the exit confirmed by the organiser before heading towards the Rail Corridor.',question:'What does MRT stand for?',answer:'Mass Rapid Transit.'},
@@ -11,28 +12,47 @@ const stops=[
 ];
 const MAPTILER_API_KEY='PASTE_YOUR_MAPTILER_API_KEY_HERE';
 const list=document.getElementById('stoplist');
-const mapImg=document.getElementById('mapImage');
-const mapEl=document.getElementById('map');
-const markersEl=document.getElementById('mapMarkers');
+const mapPanel=document.getElementById('mapPanel');
 const placeholder='PASTE_YOUR_MAPTILER_API_KEY_HERE';
-let zoom=13, center={lat:1.3468,lng:103.7753},active=0;
-function mercator(lat,lng,z){const s=256*Math.pow(2,z);const x=(lng+180)/360*s;const r=lat*Math.PI/180;const y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*s;return {x,y};}
-function refreshMap(){
- if(!MAPTILER_API_KEY||MAPTILER_API_KEY===placeholder){mapEl.parentElement.classList.add('mapfail');return;}
- const w=640,h=440;const base=mercator(center.lat,center.lng,zoom);
- const url=`https://api.maptiler.com/maps/streets-v2/static/${center.lng},${center.lat},${zoom}/${w}x${h}.png?key=${encodeURIComponent(MAPTILER_API_KEY)}`;
- mapImg.onload=()=>{mapEl.parentElement.classList.remove('mapfail');};
- mapImg.onerror=()=>{mapEl.parentElement.classList.add('mapfail');};
- mapImg.src=url;
- markersEl.replaceChildren();
- stops.forEach((s,i)=>{const pos=mercator(s.lat,s.lng,zoom);const x=(pos.x-base.x)/w+.5,y=(pos.y-base.y)/h+.5;
- if(x<0||x>1||y<0||y>1)return;
- const b=document.createElement('button');b.className='mapmarker';b.type='button';b.textContent=String(i+1);b.title=s.name;b.setAttribute('aria-label',s.name);b.style.left=(x*100)+'%';b.style.top=(y*100)+'%';b.addEventListener('click',()=>selectStop(i,false));markersEl.appendChild(b);});
+let map, markers=[];
+function showFailure(message){mapPanel.classList.add('mapfail');const p=mapPanel.querySelector('.fallback');p.firstChild.textContent=message+' ';}
+function selectStop(i,pan=true){
+ const s=stops[i];
+ document.getElementById('stopTitle').textContent=`${String(i+1).padStart(2,'0')} · ${s.name}`;
+ document.getElementById('stopDescription').textContent=s.description;
+ document.getElementById('question').textContent=s.question;
+ document.getElementById('answer').textContent=s.answer;
+ document.getElementById('trivia').open=false;
+ document.getElementById('openMap').href=`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=16/${s.lat}/${s.lng}`;
+ list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(pan&&map)map.flyTo([s.lat,s.lng],15,{duration:0.7});
+ if(markers.length)markers.forEach((m,j)=>m.setOpacity(i===j?1:0.8));
 }
-function selectStop(i,pan=true){const s=stops[i];active=i;document.getElementById('stopTitle').textContent=`${String(i+1).padStart(2,'0')} · ${s.name}`;document.getElementById('stopDescription').textContent=s.description;document.getElementById('question').textContent=s.question;document.getElementById('answer').textContent=s.answer;document.getElementById('trivia').open=false;document.getElementById('openMap').href=`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=16/${s.lat}/${s.lng}`;list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(pan){center={lat:s.lat,lng:s.lng};zoom=15;refreshMap();}}
-stops.forEach((s,i)=>{const b=document.createElement('button');b.className='stopbutton';b.type='button';b.textContent=`${String(i+1).padStart(2,'0')} · ${s.name}`;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>selectStop(i));list.appendChild(b)});
-document.getElementById('zoomIn').addEventListener('click',()=>{zoom=Math.min(18,zoom+1);refreshMap()});
-document.getElementById('zoomOut').addEventListener('click',()=>{zoom=Math.max(10,zoom-1);refreshMap()});
-document.getElementById('resetMap').addEventListener('click',()=>{center={lat:1.3468,lng:103.7753};zoom=13;refreshMap()});
-selectStop(0,false);refreshMap();
+stops.forEach((s,i)=>{
+ const b=document.createElement('button');b.className='stopbutton';b.type='button';
+ b.textContent=`${String(i+1).padStart(2,'0')} · ${s.name}`;
+ b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>selectStop(i));list.appendChild(b);
+});
+selectStop(0,false);
+if(!MAPTILER_API_KEY||MAPTILER_API_KEY===placeholder){
+ showFailure('Map key has not been configured.');
+}else if(typeof L==='undefined'){
+ showFailure('Map library could not load.');
+}else{
+ map=L.map('map',{scrollWheelZoom:false}).setView([1.3468,103.7753],13);
+ const tiles=L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${encodeURIComponent(MAPTILER_API_KEY)}`,{
+   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a>',
+   maxZoom:19,tileSize:256,crossOrigin:true
+ });
+ let loaded=false, errors=0;
+ tiles.on('tileload',()=>{loaded=true;mapPanel.classList.remove('mapfail');});
+ tiles.on('tileerror',()=>{if(!loaded&&++errors>=2)showFailure('Map tiles could not load. Check your MapTiler browser key and allowed origins.');});
+ tiles.addTo(map);
+ stops.forEach((s,i)=>{
+   const marker=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:`<span class="badgepoint">${i+1}</span>`,iconSize:[32,32],iconAnchor:[16,16]})}).addTo(map);
+   marker.bindTooltip(s.name);marker.on('click',()=>selectStop(i));markers.push(marker);
+ });
+ document.getElementById('resetMap').addEventListener('click',()=>map.fitBounds(L.latLngBounds(stops.map(s=>[s.lat,s.lng])).pad(0.12),{maxZoom:14}));
+ map.fitBounds(L.latLngBounds(stops.map(s=>[s.lat,s.lng])).pad(0.12),{maxZoom:14});
+}
 </script></body></html>
