@@ -62,6 +62,16 @@ const stops = [
   }
 ];
 
+// Preload landmark photos once.
+const stopImages = stops.map(stop => {
+  if (!stop.image) return null;
+
+  const image = new Image();
+  image.src = stop.image;
+
+  return image;
+});
+
 const list = document.getElementById('stoplist');
 const mapPanel = document.getElementById('mapPanel');
 const placeholder = 'PASTE_YOUR_MAPTILER_API_KEY_HERE';
@@ -98,28 +108,34 @@ function selectStop(index, pan = true) {
   document.getElementById('storyCounter').textContent =
     `STOP ${String(index + 1).padStart(2, '0')} / ${String(stops.length).padStart(2, '0')}`;
 
-  // Display locally hosted landmark photographs.
+  // Display preloaded landmark photograph.
   const figure = document.getElementById('storyFigure');
   const image = document.getElementById('storyImage');
   const credit = document.getElementById('storyCredit');
-
-  if (stop.image) {
+  
+  const cachedImage = stopImages[index];
+  
+  if (cachedImage) {
     figure.hidden = false;
-
+  
     image.alt = `Photograph of ${stop.name}`;
-
+  
     image.onerror = () => {
       figure.hidden = true;
     };
-
+  
     image.onload = () => {
       figure.hidden = false;
     };
-
-    image.src = stop.image;
-
+  
+    // Only update the image when changing photographs.
+    if (image.getAttribute('src') !== stop.image) {
+      image.src = stop.image;
+    }
+  
     credit.textContent = `${stop.credit} ↗`;
     credit.href = stop.creditUrl;
+  
   } else {
     figure.hidden = true;
     image.removeAttribute('src');
