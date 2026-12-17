@@ -466,6 +466,19 @@ body,
   font-size: 14px;
 }
 
+/* Caption Save state */
+.caption-pencil.caption-save {
+  background: #315542;
+  border-color: #315542;
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.caption-pencil.caption-save:hover {
+  background: #244331;
+}
+
 /* =========================================
    PHOTO EDITING DIALOG
    ========================================= */
