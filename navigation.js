@@ -5,7 +5,7 @@ const collageTab = document.getElementById('tabCollage');
 const guideTab = document.getElementById('tabGuide');
 
 function showTab(tab, updateHash = true) {
-  const guide = tab === 'guide';
+  const guide = tab !== 'collage';
 
   guidePanel.hidden = !guide;
   collagePanel.hidden = guide;
@@ -16,7 +16,9 @@ function showTab(tab, updateHash = true) {
   collageTab.setAttribute('aria-selected', String(!guide));
   guideTab.setAttribute('aria-selected', String(guide));
 
-  if (guide) window.activateRailMap?.();
+  if (guide) {
+    window.activateRailMap?.();
+  }
 
   if (updateHash) {
     history.replaceState(
@@ -27,17 +29,24 @@ function showTab(tab, updateHash = true) {
   }
 }
 
-collageTab.addEventListener('click', () => showTab('collage'));
-guideTab.addEventListener('click', () => showTab('guide'));
+collageTab.addEventListener('click', () => {
+  showTab('collage');
+});
+
+guideTab.addEventListener('click', () => {
+  showTab('guide');
+});
 
 window.addEventListener('hashchange', () => {
   showTab(
-    location.hash === '#guide' ? 'guide' : 'collage',
+    location.hash === '#collage' ? 'collage' : 'guide',
     false
   );
 });
 
+// Walking Guide opens by default.
+// Explicit #collage links still open the collage.
 showTab(
-  location.hash === '#guide' ? 'guide' : 'collage',
+  location.hash === '#collage' ? 'collage' : 'guide',
   false
 );
