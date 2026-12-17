@@ -2,176 +2,434 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f6f0">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy"
- content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data: https://api.maptiler.com https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://api.maptiler.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-<title>Rail Corridor Memories</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tabs.css">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self';
+      style-src 'self' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' blob: data:
+        https://api.maptiler.com;
+      connect-src 'self' https://api.maptiler.com;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'none';
+      frame-src 'none';
+      upgrade-insecure-requests
+    "
+  >
+
+  <title>Rail Corridor Memories</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="tabs.css">
 </head>
 
 <body>
-<main class="page">
-<header>
-  <span class="eyebrow">A little journey, a lovely keepsake 🌿</span>
-  <h1>Rail Corridor Memories</h1>
-  <p>Three moments. One memorable walk.</p>
-</header>
+  <main class="page">
 
-<nav class="tabnav" aria-label="Explore Rail Corridor Memories">
-  <button id="tabCollage" class="tabbtn active" type="button"
-    aria-controls="collagePanel" aria-selected="true">
-    <span aria-hidden="true">▧</span> Collage
-  </button>
-  <button id="tabGuide" class="tabbtn" type="button"
-    aria-controls="guidePanel" aria-selected="false">
-    <span aria-hidden="true">⌖</span> Walking Guide
-  </button>
-  <a class="tabbtn external"
-    href="https://www.nparks.gov.sg/visit/when-visiting-parks/etiquette/nature-parks-reserve-dos-donts"
-    target="_blank" rel="noopener noreferrer">
-    <span aria-hidden="true">♧</span> Park Etiquette
-    <span aria-hidden="true">↗</span>
-  </a>
-</nav>
+    <!-- Header -->
+    <header>
+      <span class="eyebrow">
+        A little journey, a lovely keepsake 🌿
+      </span>
 
-<section id="collagePanel" class="tabpanel" aria-label="Photo collage">
-  <section class="steps" aria-label="How it works">
-    <div><b>1</b> Capture three moments</div>
-    <div><b>2</b> Add your photos</div>
-    <div><b>3</b> Save your collage</div>
-  </section>
+      <h1>Rail Corridor Memories</h1>
 
-  <section class="workspace">
-    <div class="preview">
-      <canvas id="collage" width="1080" height="1350"
-        aria-label="Collage preview"></canvas>
-      <div class="preview-note">
-        Your photos stay on your device.
-        Choose photos below to add or replace them.
-      </div>
-    </div>
+      <p>Three moments. One memorable walk.</p>
+    </header>
 
-    <div class="editor">
-      <h2>Make it yours</h2>
-      <p class="muted">
-        Choose photos from your gallery and adjust them if needed.
-        Captions can be changed or left as just 01, 02, 03.
-      </p>
+    <!-- Navigation -->
+    <nav class="tabnav" aria-label="Explore Rail Corridor Memories">
 
-      <div id="slots"></div>
+      <button
+        id="tabGuide"
+        class="tabbtn active"
+        type="button"
+        aria-controls="guidePanel"
+        aria-selected="true">
+        <span aria-hidden="true">⌖</span>
+        Walking Guide
+      </button>
 
-      <label class="name-label" for="name">
-        Your name <span>(optional · max 22 characters)</span>
-      </label>
-      <input id="name" type="text" maxlength="22"
-        placeholder="e.g. Alex" autocomplete="off">
-
-      <label class="badge-option">
-        <input id="badge-toggle" type="checkbox" checked>
-        Include Rail Corridor Explorer badge
-      </label>
-
-      <div class="actions">
-        <button id="download" class="primary">
-          ↓ Download my collage
-        </button>
-        <button id="reset" class="secondary">
-          Reset photos
-        </button>
-      </div>
-
-      <p class="privacy">
-        🔒 No sign-in, photo uploads or tracking.
-        Everything happens in your browser.
-      </p>
-    </div>
-  </section>
-</section>
-
-<section id="guidePanel" class="tabpanel" aria-label="Walking guide" hidden>
-  <div class="walkguide">
-    <div class="guide-heading">
-      <h2>Explore the Rail Corridor</h2>
-      <p class="muted">Tap a stop to discover its story.</p>
-    </div>
-
-    <section class="panel" id="mapPanel">
-      <div class="mapwrap">
-        <div id="map" class="map" role="region"
-          aria-label="Map of Rail Corridor landmarks"></div>
-        <button id="resetMap" type="button" class="fullroute">
-          ⌖ Full route
-        </button>
-      </div>
-
-      <p class="fallback">
-        The map couldn't load. Check the MapTiler key or open the
-        <a href="https://www.openstreetmap.org/#map=14/1.346/103.775"
-          target="_blank" rel="noopener noreferrer">area map</a>.
-      </p>
-
-      <div class="stoplist" id="stoplist"></div>
-      <p class="mapcredit">
-        Map data © OpenStreetMap contributors · Imagery © MapTiler
-      </p>
-    </section>
-
-    <section class="panel stopdetail" id="detail" aria-live="polite">
-      <div class="story-top">
-        <span class="story-kicker">✦ RAILWAY POSTCARD</span>
-        <span class="story-counter" id="storyCounter">STOP 01 / 04</span>
-      </div>
-
-      <div class="story-layout">
-        <figure class="story-photo" id="storyFigure" hidden>
-          <img id="storyImage" alt="" loading="lazy"
-            referrerpolicy="no-referrer">
-          <figcaption>
-            <a id="storyCredit" target="_blank"
-              rel="noopener noreferrer">Photo credit ↗</a>
-          </figcaption>
-        </figure>
-
-        <div class="story-copy">
-          <h2 id="stopTitle">Select a stop</h2>
-          <p id="stopDescription"></p>
-          <div class="trivia-box">
-            <div class="trivia-label">DID YOU KNOW?</div>
-            <p id="question" class="trivia-question"></p>
-            <p id="answer" class="trivia-answer"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <p class="mapnote">
-      Map markers are approximate, not turn-by-turn directions.
-      <a href="https://railcorridor.nparks.gov.sg/"
-        target="_blank" rel="noopener noreferrer">
-        Official Rail Corridor information ↗
+      <a
+        class="tabbtn external"
+        href="https://www.nparks.gov.sg/visit/when-visiting-parks/etiquette/nature-parks-reserve-dos-donts"
+        target="_blank"
+        rel="noopener noreferrer">
+        <span aria-hidden="true">♧</span>
+        Park Etiquette
+        <span aria-hidden="true">↗</span>
       </a>
-    </p>
+
+      <button
+        id="tabCollage"
+        class="tabbtn"
+        type="button"
+        aria-controls="collagePanel"
+        aria-selected="false">
+        <span aria-hidden="true">▧</span>
+        Photo Collage
+      </button>
+
+    </nav>
+
+    <!-- Walking Guide -->
+    <section
+      id="guidePanel"
+      class="tabpanel"
+      aria-label="Walking guide">
+
+      <div class="walkguide">
+
+        <div class="guide-heading">
+          <h2>Explore the Rail Corridor</h2>
+          <p class="muted">
+            Tap a stop to discover its story.
+          </p>
+        </div>
+
+        <!-- Map -->
+        <section class="panel" id="mapPanel">
+
+          <div class="mapwrap">
+
+            <div
+              id="map"
+              class="map"
+              role="region"
+              aria-label="Map of Rail Corridor landmarks">
+            </div>
+
+            <button
+              id="resetMap"
+              type="button"
+              class="fullroute">
+              ⌖ Full route
+            </button>
+
+          </div>
+
+          <p class="fallback">
+            The map couldn't load.
+            Check the MapTiler key or open the
+            <a
+              href="https://www.openstreetmap.org/#map=14/1.346/103.775"
+              target="_blank"
+              rel="noopener noreferrer">
+              area map
+            </a>.
+          </p>
+
+          <div class="stoplist" id="stoplist"></div>
+
+          <p class="mapcredit">
+            Map data © OpenStreetMap contributors · Imagery © MapTiler
+          </p>
+
+        </section>
+
+        <!-- Stop Story -->
+        <section
+          class="panel stopdetail"
+          id="detail"
+          aria-live="polite">
+
+          <div class="story-top">
+            <span class="story-kicker">
+              ✦ RAILWAY POSTCARD
+            </span>
+
+            <span class="story-counter" id="storyCounter">
+              STOP 01 / 04
+            </span>
+          </div>
+
+          <div class="story-layout">
+
+            <figure
+              class="story-photo"
+              id="storyFigure"
+              hidden>
+
+              <img
+                id="storyImage"
+                alt=""
+                loading="lazy"
+                referrerpolicy="no-referrer">
+
+              <figcaption>
+                <a
+                  id="storyCredit"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Photo credit ↗
+                </a>
+              </figcaption>
+
+            </figure>
+
+            <div class="story-copy">
+
+              <h2 id="stopTitle">
+                Select a stop
+              </h2>
+
+              <p id="stopDescription"></p>
+
+              <div class="trivia-box">
+                <div class="trivia-label">
+                  DID YOU KNOW?
+                </div>
+
+                <p
+                  id="question"
+                  class="trivia-question">
+                </p>
+
+                <p
+                  id="answer"
+                  class="trivia-answer">
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <p class="mapnote">
+          Map markers are approximate, not turn-by-turn directions.
+
+          <a
+            href="https://railcorridor.nparks.gov.sg/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Official Rail Corridor information ↗
+          </a>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Photo Collage -->
+    <section
+      id="collagePanel"
+      class="tabpanel"
+      aria-label="Photo collage"
+      hidden>
+
+      <section class="steps" aria-label="How it works">
+        <div><b>1</b> Capture three moments</div>
+        <div><b>2</b> Add your photos</div>
+        <div><b>3</b> Save your collage</div>
+      </section>
+
+      <section class="workspace">
+
+        <!-- Collage preview -->
+        <div class="preview">
+
+          <div class="collage-stage" id="collageStage">
+
+            <canvas
+              id="collage"
+              width="1080"
+              height="1350"
+              aria-label="Interactive photo collage preview">
+            </canvas>
+
+            <!-- Photo interaction controls added by script.js -->
+            <div
+              id="photoHotspots"
+              class="photo-hotspots">
+            </div>
+
+          </div>
+
+          <p class="preview-note">
+            Tap a photo to add or adjust it.
+            Use the pencil icon to edit its caption.
+          </p>
+
+        </div>
+
+        <!-- Collage settings -->
+        <div class="editor">
+
+          <h2>Make it yours</h2>
+
+          <p class="muted">
+            Add three moments, personalise your collage,
+            and download your keepsake.
+          </p>
+
+          <!-- Hidden photo inputs and caption controls -->
+          <div id="slots"></div>
+
+          <!-- Name -->
+          <label class="name-label" for="name">
+            Memories by
+            <span>(optional · max 22 characters)</span>
+          </label>
+
+          <input
+            id="name"
+            type="text"
+            maxlength="22"
+            placeholder="Your name"
+            autocomplete="off">
+
+          <!-- Explorer badge toggle -->
+          <label class="badge-switch-row" for="badge-toggle">
+
+            <span class="stamp-mini" aria-hidden="true">
+              ✿
+            </span>
+
+            <span class="badge-switch-copy">
+              <strong>Explorer badge</strong>
+              <small>Include your botanical railway badge</small>
+            </span>
+
+            <input
+              id="badge-toggle"
+              type="checkbox"
+              role="switch"
+              checked
+              aria-label="Include Explorer badge">
+
+            <span
+              class="switch-track"
+              aria-hidden="true">
+            </span>
+
+          </label>
+
+          <!-- Actions -->
+          <div class="actions">
+
+            <button
+              id="download"
+              class="primary"
+              type="button">
+              ↓ Download my collage
+            </button>
+
+            <button
+              id="reset"
+              class="secondary"
+              type="button">
+              Reset photos
+            </button>
+
+          </div>
+
+          <p class="privacy">
+            🔒 Photos are processed locally in your browser.
+          </p>
+
+        </div>
+
+      </section>
+    </section>
+
+    <footer>
+      King Albert Park → Hillview · 24 December 2026
+    </footer>
+
+  </main>
+
+  <!-- Photo editing dialog -->
+  <div
+    id="photoDialog"
+    class="photo-dialog"
+    hidden
+    aria-hidden="true">
+
+    <div
+      class="photo-dialog-card"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Adjust photo">
+
+      <div class="dialog-header">
+
+        <strong>Adjust photo</strong>
+
+        <button
+          id="editClose"
+          type="button"
+          aria-label="Close photo editor">
+          ×
+        </button>
+
+      </div>
+
+      <p class="dialog-hint">
+        Drag to reposition · Pinch or use the slider to zoom
+      </p>
+
+      <canvas
+        id="editCanvas"
+        width="400"
+        height="300"
+        aria-label="Drag photo to reposition">
+      </canvas>
+
+      <label for="editZoom">Zoom</label>
+
+      <input
+        id="editZoom"
+        type="range"
+        min="1"
+        max="3"
+        step="0.05"
+        value="1">
+
+      <div class="dialog-actions">
+
+        <button
+          id="editReplace"
+          class="secondary"
+          type="button">
+          Replace photo
+        </button>
+
+        <button
+          id="editDone"
+          class="primary"
+          type="button">
+          Done
+        </button>
+
+      </div>
+
+    </div>
   </div>
-</section>
 
-<footer>
-  King Albert Park → Hillview · 24 December 2026
-</footer>
-</main>
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="map.js"></script>
+  <script src="navigation.js"></script>
 
-<script src="script.js"></script>
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="config.js"></script>
-<script src="map.js"></script>
-<script src="navigation.js"></script>
 </body>
 </html>
