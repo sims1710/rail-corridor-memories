@@ -458,48 +458,64 @@ function createHotspots() {
    CAPTION CONTROLS
    ========================================= */
 
+
 function createCaptionControls() {
   titles.forEach((title, index) => {
     const row = document.createElement('div');
     row.className = 'caption-edit';
 
+    // Fixed photo number
     const number = document.createElement('span');
     number.className = 'caption-number';
     number.textContent =
       String(index + 1).padStart(2, '0');
 
+    // Caption display
     const text = document.createElement('span');
     text.className = 'caption-text';
-    text.textContent = title;
+    text.textContent = captions[index] || 'Number only';
 
-    const pencil = document.createElement('button');
-    pencil.type = 'button';
-    pencil.className = 'caption-pencil';
-    
-   const pencilIcon = document.createElement('span');
-   pencilIcon.className = 'pencil-icon';
-   pencilIcon.textContent = '✏';
-   pencil.appendChild(pencilIcon);
+    // Edit / Save button
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.className = 'caption-pencil';
+    action.setAttribute('aria-label', `Edit caption ${index + 1}`);
 
-    pencil.setAttribute(
-      'aria-label',
-      `Edit caption ${index + 1}`
-    );
+    const pencilIcon = document.createElement('span');
+    pencilIcon.className = 'pencil-icon';
+    pencilIcon.textContent = '✏';
+    action.appendChild(pencilIcon);
 
+    // Editable input
     const input = document.createElement('input');
-
     input.type = 'text';
     input.maxLength = MAX_CAPTION_LENGTH;
-    input.value = title;
+    input.value = captions[index];
     input.hidden = true;
 
-    pencil.addEventListener('click', () => {
-      input.hidden = false;
-      text.hidden = true;
-      pencil.hidden = true;
-      input.focus();
-      input.select();
-    });
+    let editing = false;
+
+    function setEditing(value) {
+      editing = value;
+
+      input.hidden = !editing;
+      text.hidden = editing;
+
+      action.replaceChildren();
+
+      if (editing) {
+        action.textContent = '✓';
+        action.setAttribute('aria-label', `Save caption ${index + 1}`);
+        action.classList.add('caption-save');
+
+        input.focus();
+        input.select();
+      } else {
+        action.appendChild(pencilIcon);
+        action.setAttribute('aria-label', `Edit caption ${index + 1}`);
+        action.classList.remove('caption-save');
+      }
+    }
 
     function saveCaption() {
       captions[index] = enforceInput(
@@ -510,37 +526,41 @@ function createCaptionControls() {
       text.textContent =
         captions[index].trim() || 'Number only';
 
-      input.hidden = true;
-      text.hidden = false;
-      pencil.hidden = false;
-
+      setEditing(false);
       paint();
     }
 
-    input.addEventListener('blur', saveCaption);
-
-    input.addEventListener('keydown', event => {
-      if (event.key === 'Enter') {
-        input.blur();
+    action.addEventListener('click', () => {
+      if (editing) {
+        saveCaption();
+      } else {
+        setEditing(true);
       }
     });
 
-    row.append(number, text, pencil, input);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        saveCaption();
+      }
 
+      if (event.key === 'Escape') {
+        input.value = captions[index];
+        setEditing(false);
+      }
+    });
+
+    row.append(number, text, input, action);
     slots.appendChild(row);
 
+    // Hidden native photo picker
     const fileInput = document.createElement('input');
-
     fileInput.type = 'file';
     fileInput.accept = 'image/*';
     fileInput.hidden = true;
 
     fileInput.addEventListener('change', () => {
       const file = fileInput.files?.[0];
-
-      if (file) {
-        loadPhoto(file, index);
-      }
+      if (file) loadPhoto(file, index);
     });
 
     slots.appendChild(fileInput);
