@@ -205,62 +205,38 @@ function drawCaption(context, index) {
   context.restore();
 }
 
+
 function drawName(context) {
   const name = cleanText(
     nameInput.value,
     MAX_NAME_LENGTH
   ).trim();
 
-  // Cover the old template's decorative name line.
+  if (!name) return;
+
   context.save();
-
-  context.fillStyle = '#f8f6f0';
-
-  roundedRect(
-    context,
-    783,
-    1143,
-    230,
-    67,
-    8
-  );
-
-  context.fill();
 
   context.fillStyle = '#365943';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
 
-  context.font = '700 17px Lato, Arial, sans-serif';
+  let size = 23;
 
-  context.fillText(
-    'Memories by',
-    898,
-    1161
-  );
+  context.font =
+    `700 ${size}px Lato, Arial, sans-serif`;
 
-  if (name) {
-    let size = 23;
+  while (
+    context.measureText(name).width > 190 &&
+    size > 13
+  ) {
+    size--;
 
     context.font =
       `700 ${size}px Lato, Arial, sans-serif`;
-
-    while (
-      context.measureText(name).width > 205 &&
-      size > 13
-    ) {
-      size--;
-
-      context.font =
-        `700 ${size}px Lato, Arial, sans-serif`;
-    }
-
-    context.fillText(
-      name,
-      898,
-      1190
-    );
   }
+
+  // Position the name beneath the template's label
+  context.fillText(name, 895, 1183);
 
   context.restore();
 }
@@ -272,7 +248,7 @@ function drawBadge(context) {
 
   context.save();
 
-  context.translate(715, 1250);
+  context.translate(715, 1560);
   context.rotate(-0.1);
 
   context.drawImage(
@@ -497,7 +473,12 @@ function createCaptionControls() {
     const pencil = document.createElement('button');
     pencil.type = 'button';
     pencil.className = 'caption-pencil';
-    pencil.textContent = '✎';
+    
+   const pencilIcon = document.createElement('span');
+   pencilIcon.className = 'pencil-icon';
+   pencilIcon.textContent = '✏';
+   pencil.appendChild(pencilIcon);
+
     pencil.setAttribute(
       'aria-label',
       `Edit caption ${index + 1}`
