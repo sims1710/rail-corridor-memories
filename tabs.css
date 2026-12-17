@@ -703,3 +703,67 @@ body,
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   COLLAGE UX REFINEMENTS
+   ========================================= */
+
+/* Remove the extra grey photo overlays */
+.photo-hotspot,
+.photo-hotspot:hover,
+.photo-hotspot:active,
+.photo-hotspot.loaded {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep the photo areas clickable */
+.photo-hotspot {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Hide the extra + icon.
+   The original Canva + remains visible. */
+.photo-hotspot .add-icon {
+  display: none !important;
+}
+
+/* Keep keyboard accessibility */
+.photo-hotspot:focus-visible {
+  outline: 2px solid #315542;
+  outline-offset: -3px;
+}
+
+/* Centre the pencil inside its button */
+.caption-pencil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  line-height: 1;
+  font-size: 18px;
+}
+
+/* Mirror only the pencil icon */
+.caption-pencil .pencil-icon {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Badge toggle — OFF */
+.switch-track,
+.badge-switch-row input:not(:checked) + .switch-track {
+  background: #d0d5ce;
+  border: 1px solid #a8b5a6;
+}
+
+/* Badge toggle — ON */
+.badge-switch-row input:checked + .switch-track {
+  background: #315542;
+  border-color: #315542;
+}
