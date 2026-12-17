@@ -212,34 +212,51 @@ function drawName(context) {
     MAX_NAME_LENGTH
   ).trim();
 
-  if (!name) return;
-
   context.save();
 
-  context.fillStyle = '#365943';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
+  // Cover the unwanted name underline and any previous
+  // large JavaScript-rendered "Memories by" text.
+  // Preserve the smaller original label on the left.
+  context.fillStyle = '#f8f6f0';
 
-  let size = 23;
+  context.fillRect(
+    820,
+    1167,
+    205,
+    45
+  );
 
-  context.font =
-    `700 ${size}px Lato, Arial, sans-serif`;
+  if (name) {
+    context.fillStyle = '#365943';
+    context.textAlign = 'left';
+    context.textBaseline = 'middle';
 
-  while (
-    context.measureText(name).width > 190 &&
-    size > 13
-  ) {
-    size--;
+    let size = 23;
 
     context.font =
       `700 ${size}px Lato, Arial, sans-serif`;
-  }
 
-  // Position the name beneath the template's label
-  context.fillText(name, 895, 1183);
+    while (
+      context.measureText(name).width > 190 &&
+      size > 13
+    ) {
+      size--;
+
+      context.font =
+        `700 ${size}px Lato, Arial, sans-serif`;
+    }
+
+    // Position the name beside the existing small label.
+    context.fillText(
+      name,
+      825,
+      1183
+    );
+  }
 
   context.restore();
 }
+
 
 function drawBadge(context) {
   if (!badgeToggle.checked || !badgeReady) return;
@@ -248,7 +265,7 @@ function drawBadge(context) {
 
   context.save();
 
-  context.translate(715, 1560);
+  context.translate(715, 1540);
   context.rotate(-0.1);
 
   context.drawImage(
