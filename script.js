@@ -205,7 +205,6 @@ function drawCaption(context, index) {
   context.restore();
 }
 
-
 function drawName(context) {
   const name = cleanText(
     nameInput.value,
@@ -214,23 +213,15 @@ function drawName(context) {
 
   context.save();
 
-  // Cover the unwanted name underline and any previous
-  // large JavaScript-rendered "Memories by" text.
-  // Preserve the smaller original label on the left.
-  context.fillStyle = '#f8f6f0';
+  context.fillStyle = '#365943';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
 
-  context.fillRect(
-    820,
-    1167,
-    205,
-    45
-  );
+  // One clean label, drawn by JavaScript.
+  context.font = '600 19px Lato, Arial, sans-serif';
+  context.fillText('Memories by', 895, 1155);
 
   if (name) {
-    context.fillStyle = '#365943';
-    context.textAlign = 'left';
-    context.textBaseline = 'middle';
-
     let size = 23;
 
     context.font =
@@ -246,17 +237,11 @@ function drawName(context) {
         `700 ${size}px Lato, Arial, sans-serif`;
     }
 
-    // Position the name beside the existing small label.
-    context.fillText(
-      name,
-      825,
-      1183
-    );
+    context.fillText(name, 895, 1187);
   }
 
   context.restore();
 }
-
 
 function drawBadge(context) {
   if (!badgeToggle.checked || !badgeReady) return;
@@ -265,7 +250,7 @@ function drawBadge(context) {
 
   context.save();
 
-  context.translate(715, 1540);
+  context.translate(715, 1225);
   context.rotate(-0.1);
 
   context.drawImage(
