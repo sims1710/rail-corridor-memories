@@ -1,3 +1,727 @@
-:root{font-family:Arial,Helvetica,sans-serif;color:#304c3d;background:#f7f6f0}*{box-sizing:border-box}body{margin:0}.page{max-width:1160px;margin:auto;padding:30px 22px 50px}header{text-align:center;padding:18px 0 24px}.eyebrow{color:#6d8b6f;font-family:Georgia,serif;font-style:italic;font-size:17px}h1{font:700 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:12px 0;color:#2f4e3e}header p{font:italic 17px Georgia,serif;margin:0;color:#6b786d}.steps{display:flex;justify-content:center;gap:40px;margin:14px auto 32px;flex-wrap:wrap;font-size:14px;color:#546b59}.steps div{display:flex;align-items:center;gap:9px}.steps b{display:inline-grid;place-items:center;border-radius:50%;width:28px;height:28px;background:#a8bfa3;color:#244431}.workspace{display:grid;grid-template-columns:minmax(0,540px) minmax(290px,1fr);gap:42px;align-items:start}.preview{max-width:540px;margin:auto;width:100%}canvas{width:100%;height:auto;display:block;box-shadow:0 16px 42px #273f3020;border-radius:8px;background:#f8f6f0}.preview-note{text-align:center;color:#718073;font-size:12px;line-height:1.5;margin-top:12px}.editor{background:#fffefa;border:1px solid #e4e4d8;border-radius:20px;padding:27px;box-shadow:0 8px 30px #354b3610}.editor h2{font:700 27px Georgia,serif;margin:0 0 8px}.muted{color:#667468;font-size:14px;line-height:1.6;margin:0 0 23px}.slot{padding:14px 0;border-top:1px solid #e8e9e1}.slot-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.slot-head strong{font-size:14px}.choose{background:#edf2e9;border:1px solid #c6d6c4;color:#30503d;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:700;font-size:13px}.choose:hover{background:#dce8d7}.slot input[type=file]{display:none}.controls{display:none;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px}.slot.loaded .controls{display:flex}.controls label{font-size:12px;color:#607264}.controls input[type=range]{width:105px;accent-color:#56775b}.nudge{border:1px solid #ccd6c9;border-radius:7px;background:white;color:#395c45;padding:5px 8px;cursor:pointer;font-size:15px}.name-label{display:block;font-size:14px;font-weight:bold;margin:21px 0 8px}.name-label span{font-weight:normal;color:#788579}#name{width:100%;border:1px solid #cfd9cc;padding:13px;border-radius:10px;font-size:16px;outline-color:#53785b}.actions{display:grid;gap:11px;margin-top:23px}button{font:inherit}button.primary{background:#315542;color:white;border:0;border-radius:12px;padding:16px;font-weight:700;cursor:pointer;font-size:16px}button.primary:hover{background:#234330}.secondary{background:transparent;border:1px solid #718d78;color:#315542;border-radius:12px;padding:13px;cursor:pointer}.privacy{font-size:12px;line-height:1.6;color:#728075;text-align:center;margin:19px 0 0}footer{text-align:center;color:#819083;font-size:12px;margin-top:34px}@media(max-width:800px){.page{padding:14px 16px 35px}.steps{gap:12px;justify-content:space-around;margin-bottom:22px}.steps div{font-size:11px;gap:5px}.steps b{width:23px;height:23px}.workspace{grid-template-columns:1fr;gap:22px}.preview{max-width:480px}.editor{padding:21px}.preview-note{font-size:12px}header{padding-top:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.caption-label{display:block;margin:12px 0 5px;font-size:12px;font-weight:700;color:#415e49}.caption-label span{font-weight:400;color:#788579}.caption-input{width:100%;border:1px solid #cfd9cc;padding:10px;border-radius:9px;font-size:15px;background:#fffefa;color:#304c3d}.slot input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}.slot input[type=file]:focus-visible+.caption-label{outline:2px solid #56775b}
-.badge-option{display:flex;gap:10px;align-items:center;margin:20px 0;color:#34543f;font-weight:600}.badge-option input{width:19px;height:19px;accent-color:#42634b}.guide-teaser{margin:28px auto;padding:20px;border:1px solid #d9dfd2;border-radius:18px;background:#eef2e8;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.guide-teaser h2{margin:0 0 7px;color:#315340}.guide-teaser p{margin:0;color:#536b58}.guide-link{display:inline-block;background:#315640;color:white;text-decoration:none;border-radius:12px;padding:13px 18px;font-weight:700}
+
+/* =========================================
+   RAIL CORRIDOR MEMORIES
+   Global Layout & Collage Styling
+   ========================================= */
+
+:root {
+  font-family: 'Lato', Arial, sans-serif;
+  color: #304c3d;
+  background: #f8f6f0;
+
+  --forest: #2f4f3e;
+  --forest-dark: #244331;
+  --sage: #a8bfa3;
+  --cream: #f8f6f0;
+  --beige: #eae5d8;
+  --muted: #667468;
+  --border: #dce4d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--forest);
+  font-family: 'Lato', Arial, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: var(--forest);
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 30px 22px 50px;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+header {
+  text-align: center;
+  padding: 18px 0 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #6d8b6f;
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+h1 {
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  margin: 12px 0;
+  color: var(--forest);
+}
+
+header p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  color: #6b786d;
+}
+
+/* =========================================
+   INSTRUCTIONS
+   ========================================= */
+
+.steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
+  margin: 14px auto 30px;
+  flex-wrap: wrap;
+  color: #546b59;
+  font-size: 14px;
+}
+
+.steps div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.steps b {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--forest-dark);
+  font-weight: 800;
+}
+
+/* =========================================
+   COLLAGE WORKSPACE
+   ========================================= */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(290px, 1fr);
+  gap: 42px;
+  align-items: start;
+}
+
+.preview {
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.collage-stage {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+#collage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  background: var(--cream);
+  box-shadow: 0 16px 42px #273f3020;
+}
+
+.preview-note {
+  text-align: center;
+  color: #718073;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 13px 0 0;
+}
+
+/* =========================================
+   COLLAGE SETTINGS
+   ========================================= */
+
+.editor {
+  background: #fffefa;
+  border: 1px solid #e4e4d8;
+  border-radius: 20px;
+  padding: 27px;
+  box-shadow: 0 8px 30px #354b3610;
+}
+
+.editor h2 {
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: var(--forest);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 23px;
+}
+
+#slots {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 20px;
+}
+
+/* =========================================
+   CAPTION CONTROLS
+   ========================================= */
+
+.caption-edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #f3f6ef;
+  border: 1px solid #e0e8db;
+  border-radius: 11px;
+  min-height: 48px;
+}
+
+.caption-number {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--forest);
+  background: #e0eadd;
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+
+.caption-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #48634f;
+  overflow-wrap: anywhere;
+}
+
+.caption-pencil {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid #d5dfd0;
+  border-radius: 9px;
+  background: #fffefa;
+  color: var(--forest);
+  font-size: 19px;
+}
+
+.caption-pencil:hover {
+  background: #e4eddf;
+}
+
+.caption-edit input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #b9cdb8;
+  border-radius: 8px;
+  background: white;
+  color: var(--forest);
+  font-size: 14px;
+  outline-color: #719a77;
+}
+
+/* Hidden native photo inputs */
+#slots input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   NAME INPUT
+   ========================================= */
+
+.name-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  margin: 22px 0 8px;
+  color: var(--forest);
+}
+
+.name-label span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #788579;
+}
+
+#name {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cfd9cc;
+  border-radius: 10px;
+  background: white;
+  color: var(--forest);
+  font-size: 16px;
+  outline-color: #53785b;
+}
+
+#name::placeholder {
+  color: #9ba99b;
+}
+
+/* =========================================
+   EXPLORER BADGE TOGGLE
+   ========================================= */
+
+.badge-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.stamp-mini {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 52px;
+  flex-shrink: 0;
+  background: #e4ebdd;
+  color: var(--forest);
+  border: 2px dashed #789575;
+  border-radius: 9px;
+  font-size: 25px;
+}
+
+.badge-switch-copy {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+
+.badge-switch-copy strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.badge-switch-copy small {
+  color: #718073;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.badge-switch-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 99px;
+  background: #cbd4c8;
+  transition: background 0.2s ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 0.2s ease;
+}
+
+.badge-switch-row input:checked + .switch-track {
+  background: var(--forest);
+}
+
+.badge-switch-row input:checked + .switch-track::after {
+  transform: translateX(20px);
+}
+
+.badge-switch-row input:focus-visible + .switch-track {
+  outline: 3px solid #8cab8b;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
+
+.actions {
+  display: grid;
+  gap: 11px;
+  margin-top: 23px;
+}
+
+button.primary {
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 18px;
+  min-height: 48px;
+  background: #315542;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  transition: background 0.2s ease;
+}
+
+button.primary:hover {
+  background: var(--forest-dark);
+}
+
+button.secondary {
+  border: 1px solid #718d78;
+  border-radius: 12px;
+  padding: 13px 16px;
+  min-height: 44px;
+  background: transparent;
+  color: #315542;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+button.secondary:hover {
+  background: #edf3e9;
+}
+
+.privacy {
+  color: #728075;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 19px 0 0;
+}
+
+/* =========================================
+   PHOTO HOTSPOTS
+   ========================================= */
+
+.photo-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.photo-hotspot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px dashed #668b6c;
+  border-radius: 12px;
+  background: rgba(248, 246, 240, 0.72);
+  color: #315542;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.photo-hotspot:hover {
+  background: rgba(232, 240, 225, 0.82);
+}
+
+.photo-hotspot.loaded {
+  border-color: transparent;
+  background: transparent;
+}
+
+.photo-hotspot .add-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #315542;
+  color: white;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: 0 3px 10px #0002;
+}
+
+.photo-hotspot.loaded .add-icon {
+  display: none;
+}
+
+.photo-hotspot:focus-visible {
+  outline: 3px solid #315542;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   PHOTO EDITING DIALOG
+   ========================================= */
+
+.photo-dialog[hidden] {
+  display: none !important;
+}
+
+.photo-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(22, 38, 29, 0.72);
+}
+
+.photo-dialog-card {
+  width: min(100%, 480px);
+  max-height: 95dvh;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fffefa;
+  color: #315542;
+  box-shadow: 0 15px 45px #0003;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-header strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.dialog-header button {
+  border: 0;
+  background: transparent;
+  color: #315542;
+  font-size: 28px;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.dialog-hint {
+  font-size: 13px;
+  color: #667468;
+  margin: 10px 0 14px;
+}
+
+#editCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #e8eee4;
+  touch-action: none;
+  box-shadow: none;
+}
+
+#editZoom {
+  display: block;
+  width: 100%;
+  accent-color: #315542;
+  margin: 12px 0;
+}
+
+.dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dialog-actions button {
+  min-height: 44px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+  text-align: center;
+  color: #819083;
+  font-size: 12px;
+  margin-top: 34px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #8cab8b;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 800px) {
+  .page {
+    padding: 14px 16px 35px;
+  }
+
+  header {
+    padding: 12px 0 20px;
+  }
+
+  .steps {
+    gap: 12px;
+    justify-content: space-around;
+    margin-bottom: 22px;
+  }
+
+  .steps div {
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .steps b {
+    width: 23px;
+    height: 23px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .preview {
+    max-width: 480px;
+  }
+
+  .editor {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 12px 12px 30px;
+  }
+
+  header h1 {
+    font-size: 32px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  .steps {
+    gap: 8px;
+  }
+
+  .steps div {
+    font-size: 10px;
+  }
+
+  .editor {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .editor h2 {
+    font-size: 23px;
+  }
+
+  .caption-edit {
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .caption-text {
+    font-size: 13px;
+  }
+
+  .stamp-mini {
+    width: 40px;
+    height: 46px;
+  }
+
+  .photo-dialog-card {
+    padding: 16px;
+  }
+
+  .dialog-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photo-hotspot .add-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
